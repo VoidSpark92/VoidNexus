@@ -109,11 +109,6 @@ with st.sidebar:
         st.rerun()
 
     st.markdown("---")
-    model_choice = st.selectbox(
-        "Engine Model",
-        ["gemini-2.5-flash", "gemini-2.5-pro"]
-    )
-    
     system_role = st.selectbox(
         "Assistant Persona",
         [
@@ -169,7 +164,6 @@ if user_input:
         placeholder = st.empty()
         full_response = ""
 
-        # Build conversation context
         contents = [
             types.Content(
                 role="user" if m["role"] == "user" else "model",
@@ -180,7 +174,7 @@ if user_input:
 
         try:
             response_stream = client.models.generate_content_stream(
-                model=model_choice,
+                model="gemini-3.5-flash-lite",
                 contents=contents,
                 config=types.GenerateContentConfig(
                     system_instruction=f"You are VoidNexus AI, acting as: {system_role}. Be clear, concise, and helpful.",
