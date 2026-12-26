@@ -1,33 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" width="100%" height="100%">
   <defs>
-    <linearGradient id="neonCyanPink" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00F0FF" />
-      <stop offset="40%" stop-color="#4F46E5" />
-      <stop offset="75%" stop-color="#9333EA" />
-      <stop offset="100%" stop-color="#FF007A" />
+    
+    <linearGradient id="shardCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="35%" stop-color="#7DF9FF" />
+      <stop offset="70%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#A855F7" />
     </linearGradient>
-    <linearGradient id="crimsonFlame" x1="100%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FF1744" />
-      <stop offset="60%" stop-color="#FF9100" />
-      <stop offset="100%" stop-color="#FFEA00" />
+
+    <linearGradient id="shardPink" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="30%" stop-color="#F0ABFC" />
+      <stop offset="65%" stop-color="#C084FC" />
+      <stop offset="100%" stop-color="#3B82F6" />
     </linearGradient>
+
+    <linearGradient id="shardPrism" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#312E81" />
+      <stop offset="30%" stop-color="#38BDF8" />
+      <stop offset="60%" stop-color="#FFFFFF" />
+      <stop offset="85%" stop-color="#E879F9" />
+      <stop offset="100%" stop-color="#60A5FA" />
+    </linearGradient>
+
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
   </defs>
 
-  <!-- Deep Primary Blue Base Ribbon -->
-  <path d="M 52 70 C 72 135, 98 180, 120 192 C 142 180, 168 135, 188 70" 
-        fill="none" stroke="#1D4ED8" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+  <g filter="url(#glow)">
+    
+    <polygon points="75,45 102,42 136,162 122,175 112,162" fill="url(#shardCyan)" />
+    <polygon points="102,42 124,148 112,162 85,78" fill="url(#shardPink)" opacity="0.85" />
+    <polygon points="122,175 190,42 212,48 140,178" fill="url(#shardPrism)" />
+    <polygon points="140,178 182,78 196,88 152,166" fill="#00F0FF" opacity="0.5" />
+    <polygon points="60,92 86,122 108,158 78,128" fill="url(#shardPink)" opacity="0.7" />
 
-  <!-- Flowing Curved Gradient Loop -->
-  <path d="M 44 112 C 34 54, 92 28, 140 46 C 190 64, 204 132, 166 176 C 140 205, 96 195, 80 160" 
-        fill="none" stroke="url(#neonCyanPink)" stroke-width="13" stroke-linecap="round" />
+    
+    <polygon points="245,62 308,42 365,68 345,86 304,64 260,78" fill="url(#shardCyan)" />
+    <polygon points="365,68 380,122 345,168 328,154 358,118 345,86" fill="url(#shardPrism)" />
+    <polygon points="345,168 278,184 228,148 248,132 284,162 328,154" fill="url(#shardPink)" />
+    <polygon points="228,148 214,96 245,62 260,78 236,102 248,132" fill="url(#shardPrism)" />
+    <polygon points="218,112 248,90 256,108 228,132" fill="#FFFFFF" opacity="0.65" />
 
-  <!-- Primary Solid Crimson Flare -->
-  <path d="M 120 192 C 138 152, 162 108, 180 74" 
-        fill="none" stroke="#E11D48" stroke-width="10" stroke-linecap="round" />
+    
+    <polygon points="418,18 434,58 424,204 410,165" fill="url(#shardPrism)" />
+    <polygon points="418,18 410,165 402,115 408,54" fill="url(#shardCyan)" opacity="0.9" />
+    <polygon points="434,58 424,204 438,118" fill="url(#shardPink)" opacity="0.8" />
 
-  <!-- Inner Dynamic Golden Curved Core -->
-  <path d="M 84 90 C 104 138, 116 162, 120 166 C 126 158, 142 122, 156 96" 
-        fill="none" stroke="url(#crimsonFlame)" stroke-width="8" stroke-linecap="round" />
-
-  <circle cx="120" cy="116" r="6" fill="#FFFFFF" />
+    
+    <polygon points="468,40 482,48 456,178 442,168" fill="url(#shardCyan)" />
+    <polygon points="468,40 538,76 556,124 534,128 520,88 476,62" fill="url(#shardPrism)" />
+    <polygon points="556,124 514,174 446,184 456,166 504,158 534,128" fill="url(#shardPink)" />
+    <polygon points="498,58 528,108 518,118 488,72" fill="#00F0FF" opacity="0.6" />
+  </g>
 </svg>
