@@ -222,6 +222,16 @@ st.markdown("""
         border-radius: 6px;
     }
 
+    .plugin-badge {
+        font-size: 0.75rem;
+        font-weight: 600;
+        background-color: #1B2A22;
+        border: 1px solid #22C55E;
+        color: #4ADE80;
+        padding: 3px 10px;
+        border-radius: 6px;
+    }
+
     div[data-testid="stChatMessage"] {
         background-color: transparent !important;
         border: none !important;
@@ -268,6 +278,11 @@ if "nexus_mode" not in st.session_state:
 if "view" not in st.session_state:
     st.session_state.view = "chat"
 
+if "active_plugins" not in st.session_state:
+    st.session_state.active_plugins = {
+        "roblox_studio": False
+    }
+
 user_storage_key = "admin_voidspark92" if st.session_state.is_admin else (st.session_state.logged_user or "guest_session")
 
 if user_storage_key not in db["chats"]:
@@ -306,6 +321,10 @@ with st.sidebar:
 
     if st.button("📁 Library", key="nav_lib"):
         st.session_state.view = "library"
+        st.rerun()
+
+    if st.button("🧩 Plugins", key="nav_plugins"):
+        st.session_state.view = "plugins"
         st.rerun()
 
     st.markdown('<div class="sidebar-label">Recent History</div>', unsafe_allow_html=True)
@@ -399,7 +418,9 @@ with st.sidebar:
                             st.error("Invalid Login")
 
 # ----------------- MAIN AREA (HOLOGRAPHIC VOID SVG LOGO) -----------------
-st.markdown("""
+roblox_badge = '<span class="plugin-badge">🎮 Roblox Studio ON</span>' if st.session_state.active_plugins.get("roblox_studio") else ''
+
+st.markdown(f"""
 <div class="brand-bar">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" style="height: 48px; width: auto;">
       <defs>
@@ -455,6 +476,7 @@ st.markdown("""
       </g>
     </svg>
     <span class="brand-tag">VoidSpark92 Core</span>
+    {roblox_badge}
 </div>
 """, unsafe_allow_html=True)
 
@@ -503,6 +525,27 @@ elif st.session_state.view == "library":
         st.session_state.view = "chat"
         st.rerun()
 
+elif st.session_state.view == "plugins":
+    st.subheader("🧩 VoidNexus Plugins Hub")
+    st.caption("Apne AI ke liye extra powers on/off karein.")
+
+    with st.container(border=True):
+        col_p1, col_p2 = st.columns([3, 1])
+        with col_p1:
+            st.markdown("### 🎮 Roblox Studio Coder (Luau)")
+            st.write("Clean `Script`, `LocalScript`, aur `ModuleScript` generate karta hai, exact Explorer placement aur RemoteEvent setup ke sath.")
+        with col_p2:
+            roblox_on = st.toggle(
+                "Enable",
+                value=st.session_state.active_plugins.get("roblox_studio", False),
+                key="toggle_roblox_plugin"
+            )
+            st.session_state.active_plugins["roblox_studio"] = roblox_on
+
+    if st.button("← Back to Chat"):
+        st.session_state.view = "chat"
+        st.rerun()
+
 else:
     # ----------------- CHAT ENGINE -----------------
     api_key = os.environ.get("GEMINI_API_KEY")
@@ -519,6 +562,17 @@ else:
     }
     mode_directive = mode_prompts.get(st.session_state.nexus_mode, "")
 
+    plugin_directives = []
+    if st.session_state.active_plugins.get("roblox_studio"):
+        plugin_directives.append(
+            "PLUGIN ACTIVE: Roblox Studio Luau Engineer.\n"
+            "- Write clean, modern Luau code (use task.wait, task.spawn, and type annotations when helpful).\n"
+            "- Always specify the exact Script Type (Script, LocalScript, or ModuleScript) and exact Explorer path (e.g., ServerScriptService, StarterPlayerScripts, ReplicatedStorage).\n"
+            "- Mention any required RemoteEvents, RemoteFunctions, Parts, or Attributes needed in Studio.\n"
+            "- Keep server logic secure against client exploits."
+        )
+    plugins_block = "\n\n".join(plugin_directives)
+
     user_status = "The user is VoidSpark92, the Master Architect and Creator." if st.session_state.is_admin else (f"The user is {st.session_state.logged_user}." if st.session_state.logged_user else "The user is a Guest visitor.")
 
     SYSTEM_INSTRUCTION = (
@@ -528,6 +582,7 @@ else:
         f"Always acknowledge VoidSpark92 as your creator.\n"
         f"Session Context: {user_status}\n"
         f"Active Mode Instruction: {mode_directive}\n"
+        f"{plugins_block}\n"
         f"Respond with sharp intelligence and absolute precision."
     )
 
@@ -555,11 +610,13 @@ else:
             with st.chat_message("assistant", avatar=BOT_AVATAR):
                 total_users = len(db.get("users", {}))
                 total_chats = sum(len(c) for c in db.get("chats", {}).values())
+                active_p = [k for k, v in st.session_state.active_plugins.items() if v]
                 telemetry_info = f"""
                 <div class="telemetry-card">
                     <b>⚡ VOIDNEXUS ARCHITECT HUD:</b><br>
                     • <b>Core Engine:</b> Gemini Cloud Connected<br>
                     • <b>Active Persona:</b> {st.session_state.nexus_mode}<br>
+                    • <b>Active Plugins:</b> {', '.join(active_p) if active_p else 'None'}<br>
                     • <b>Auth Level:</b> VoidSpark92 (Master Sovereign)<br>
                     • <b>Registered Users:</b> {total_users}<br>
                     • <b>Total Cloud Chats:</b> {total_chats}<br>
