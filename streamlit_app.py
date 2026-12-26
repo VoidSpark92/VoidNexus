@@ -5,10 +5,13 @@ import hashlib
 import streamlit as st
 from google import genai
 
+# Holographic Crystal SVG Icon (For Browser Tab + Chat Avatar)
+BOT_AVATAR = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%23FFFFFF'/><stop offset='35%25' stop-color='%237DF9FF'/><stop offset='70%25' stop-color='%23A855F7'/><stop offset='100%25' stop-color='%23E879F9'/></linearGradient></defs><polygon points='15,15 42,12 56,78 44,92' fill='url(%23g)'/><polygon points='44,92 78,12 92,18 54,92' fill='%2338BDF8'/><polygon points='28,45 50,82 40,86' fill='%23FFFFFF' opacity='0.6'/></svg>"
+
 # Page Config
 st.set_page_config(
     page_title="VoidNexus",
-    page_icon="💠",
+    page_icon=BOT_AVATAR,
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -395,7 +398,7 @@ with st.sidebar:
                         else:
                             st.error("Invalid Login")
 
-# ----------------- MAIN AREA (WITH NEW INLINE HOLOGRAPHIC VOID SVG LOGO) -----------------
+# ----------------- MAIN AREA (HOLOGRAPHIC VOID SVG LOGO) -----------------
 st.markdown("""
 <div class="brand-bar">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" style="height: 48px; width: auto;">
@@ -530,7 +533,7 @@ else:
 
     # Render History
     for msg in current_history:
-        avatar = "👤" if msg["role"] == "user" else "💠"
+        avatar = "👤" if msg["role"] == "user" else BOT_AVATAR
         with st.chat_message(msg["role"], avatar=avatar):
             st.markdown(msg["content"])
 
@@ -549,7 +552,7 @@ else:
 
         # Admin Special Telemetry Command (/stats or /debug)
         if st.session_state.is_admin and prompt.strip().lower() in ["/stats", "/debug", "/status"]:
-            with st.chat_message("assistant", avatar="💠"):
+            with st.chat_message("assistant", avatar=BOT_AVATAR):
                 total_users = len(db.get("users", {}))
                 total_chats = sum(len(c) for c in db.get("chats", {}).values())
                 telemetry_info = f"""
@@ -569,7 +572,7 @@ else:
                 st.rerun()
 
         else:
-            with st.chat_message("assistant", avatar="💠"):
+            with st.chat_message("assistant", avatar=BOT_AVATAR):
                 pulse_ph = st.empty()
                 pulse_ph.markdown("""
                 <div class="nexus-equalizer">
@@ -581,7 +584,6 @@ else:
                 </div>
                 """, unsafe_allow_html=True)
 
-                start_time = time.time()
                 reply = None
                 try:
                     available_models = [
